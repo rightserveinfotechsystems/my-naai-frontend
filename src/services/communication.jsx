@@ -1467,6 +1467,22 @@ export const shopProductAPI = {
       return { success: false, message: error.response?.data?.message || "Failed to delete product", error: error.response?.data };
     }
   },
+  removeMany: async (productIds) => {
+    try {
+      const response = await api.post('/api/shop-products/admin-delete', { productIds });
+      return { success: response.data?.status === "SUCCESS", data: response.data?.data, message: response.data?.message };
+    } catch (error) {
+      return { success: false, message: error.response?.data?.message || "Failed to delete product", error: error.response?.data };
+    }
+  },
+  removeAll: async () => {
+    try {
+      const response = await api.post('/api/shop-products/admin-delete', { deleteAll: true });
+      return { success: response.data?.status === "SUCCESS", data: response.data?.data, message: response.data?.message };
+    } catch (error) {
+      return { success: false, message: error.response?.data?.message || "Failed to delete product", error: error.response?.data };
+    }
+  },
   // Bulk add. The sample file is generated from the importer's own column list,
   // so its header row and what the import accepts are the same fact.
   bulkTemplate: async (format = "xlsx") => {
